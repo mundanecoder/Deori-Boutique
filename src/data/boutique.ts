@@ -15,6 +15,12 @@ export const boutique = {
   heroImage: {
     src: "/images/deori-tea-garden-header.png",
     alt: "Two women in handwoven Assam Mekhela Sadors sharing tea on a veranda overlooking green tea gardens"
+  },
+  socialImage: {
+    src: "/images/deori-boutique-og.png",
+    alt: "DEORI BOUTIQUE Handwoven Heritage of Assam social preview with veranda scene",
+    width: 2720,
+    height: 1530
   }
 };
 
