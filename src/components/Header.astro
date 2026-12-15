@@ -1,0 +1,49 @@
+---
+import { Menu, Search, ShoppingBag } from "@lucide/astro";
+import { boutique, navItems } from "@/data/boutique";
+---
+
+<header class="site-header">
+  <a class="brand-mark" href="/" aria-label={`${boutique.name} home`}>
+    <span class="brand-mark__mark" aria-hidden="true">
+      <img class="brand-mark__logo" src="/images/deori-flower-logo.svg" alt="" />
+    </span>
+    <span class="brand-mark__name">{boutique.name}</span>
+  </a>
+
+  <nav class="desktop-nav" aria-label="Primary navigation">
+    {
+      navItems.map((item) => (
+        <a href={item.href}>
+          <span>{item.label}</span>
+        </a>
+      ))
+    }
+  </nav>
+
+  <div class="header-actions" aria-label="Boutique actions">
+    <a class="icon-link" href="#lookbooks" aria-label="View the lookbooks">
+      <Search size={18} stroke-width={1.8} aria-hidden="true" />
+      <span class="sr-only">View the lookbooks</span>
+    </a>
+    <a class="bag-link" href="#atelier">
+      <ShoppingBag size={18} stroke-width={1.8} aria-hidden="true" />
+      <span>Book Visit</span>
+    </a>
+  </div>
+
+  <details class="mobile-menu">
+    <summary aria-label="Open navigation">
+      <Menu size={20} stroke-width={1.8} aria-hidden="true" />
+    </summary>
+    <nav aria-label="Mobile navigation">
+      {
+        navItems.map((item) => (
+          <a href={item.href}>
+            <span>{item.label}</span>
+          </a>
+        ))
+      }
+    </nav>
+  </details>
+</header>

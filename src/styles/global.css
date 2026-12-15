@@ -1,0 +1,1021 @@
+:root {
+  color-scheme: light;
+  --font-display: "Cormorant Garamond", Georgia, serif;
+  --font-body: "Plus Jakarta Sans", Avenir, sans-serif;
+  --silk: #fbfaf7;
+  --cotton: #f1eee8;
+  --ink: #20211f;
+  --bark: #68625a;
+  --thread: #d8d1c6;
+  --coral: #d46a66;
+  --indigo: #4a5a82;
+  --gold: #c99b3f;
+  --cream: #fffdf8;
+  --shadow: 0 28px 90px color-mix(in srgb, var(--ink) 15%, transparent);
+  --radius: 6px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  position: relative;
+  margin: 0;
+  background: var(--silk);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 16px;
+  font-weight: 300;
+  line-height: 1.7;
+  letter-spacing: 0;
+}
+
+body::before {
+  position: fixed;
+  z-index: 0;
+  inset: 0;
+  content: "";
+  pointer-events: none;
+  background-image:
+    url("/images/deori-floral-buti-pattern.svg"),
+    linear-gradient(90deg, color-mix(in srgb, var(--thread) 22%, transparent) 0 1px, transparent 1px 100%);
+  background-size:
+    160px 160px,
+    96px 96px;
+  opacity: 0.3;
+}
+
+body > * {
+  position: relative;
+  z-index: 1;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+summary,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+:focus-visible {
+  outline: 2px solid var(--coral);
+  outline-offset: 4px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.site-header {
+  position: fixed;
+  z-index: 20;
+  top: 0.85rem;
+  left: max(0.85rem, calc((100vw - 1240px) / 2));
+  right: max(0.85rem, calc((100vw - 1240px) / 2));
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.48rem 0.55rem 0.48rem 0.7rem;
+  border: 1px solid color-mix(in srgb, var(--thread) 62%, transparent);
+  border-radius: 999px;
+  background:
+    linear-gradient(90deg, color-mix(in srgb, var(--cream) 44%, transparent), transparent 46%),
+    color-mix(in srgb, var(--silk) 46%, transparent);
+  color: var(--ink);
+  box-shadow:
+    0 18px 58px color-mix(in srgb, var(--ink) 9%, transparent),
+    inset 0 1px 0 color-mix(in srgb, var(--cream) 82%, transparent);
+  backdrop-filter: blur(26px) saturate(124%);
+  isolation: isolate;
+}
+
+.brand-mark {
+  display: inline-flex;
+  align-items: center;
+  min-width: 0;
+  gap: 0.65rem;
+  font-weight: 600;
+}
+
+.brand-mark__mark {
+  display: grid;
+  width: 2.35rem;
+  height: 2.35rem;
+  place-items: center;
+  border: 1px solid color-mix(in srgb, var(--ink) 24%, transparent);
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--cream) 72%, transparent);
+  box-shadow: inset 0 0 0 4px color-mix(in srgb, var(--cream) 76%, transparent);
+}
+
+.brand-mark__logo {
+  width: 1.62rem;
+  height: 1.62rem;
+}
+
+.brand-mark__name,
+.desktop-nav a,
+.bag-link,
+.kicker,
+.lookbook-card__copy > span,
+.lookbook-card__copy > p:first-of-type {
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0;
+  text-transform: uppercase;
+}
+
+.brand-mark__name,
+.desktop-nav a,
+.mobile-menu nav a {
+  display: inline-grid;
+  place-items: center;
+}
+
+.brand-mark__name {
+  line-height: 1.08;
+}
+
+.desktop-nav {
+  justify-self: center;
+  display: flex;
+  align-items: center;
+  gap: 0.08rem;
+  padding: 0.14rem;
+  border: 1px solid color-mix(in srgb, var(--thread) 50%, transparent);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--cream) 22%, transparent);
+}
+
+.desktop-nav a {
+  position: relative;
+  align-items: center;
+  min-height: 2.48rem;
+  padding: 0.52rem 0.82rem;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  color: var(--bark);
+  transition:
+    color 180ms ease,
+    background-color 180ms ease,
+    border-color 180ms ease,
+    transform 180ms ease;
+}
+
+.desktop-nav a:hover {
+  border-color: color-mix(in srgb, var(--thread) 68%, transparent);
+  background: color-mix(in srgb, var(--cream) 52%, transparent);
+  color: var(--ink);
+  transform: translateY(-1px);
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.icon-link,
+.bag-link,
+.mobile-menu summary {
+  display: inline-grid;
+  min-width: 2.45rem;
+  height: 2.45rem;
+  place-items: center;
+  border: 1px solid color-mix(in srgb, var(--ink) 15%, transparent);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--cream) 24%, transparent);
+  transition:
+    border-color 180ms ease,
+    background-color 180ms ease,
+    color 180ms ease,
+    transform 180ms ease;
+}
+
+.icon-link:hover,
+.mobile-menu summary:hover {
+  border-color: color-mix(in srgb, var(--ink) 36%, transparent);
+  background: color-mix(in srgb, var(--cream) 54%, transparent);
+  transform: translateY(-1px);
+}
+
+.bag-link {
+  grid-auto-flow: column;
+  gap: 0.55rem;
+  min-width: 7rem;
+  padding: 0 0.75rem;
+  border-color: color-mix(in srgb, var(--ink) 26%, transparent);
+  background: color-mix(in srgb, var(--cream) 18%, transparent);
+  color: var(--ink);
+}
+
+.bag-link:hover {
+  border-color: color-mix(in srgb, var(--ink) 44%, transparent);
+  background: color-mix(in srgb, var(--cream) 58%, transparent);
+  transform: translateY(-1px);
+}
+
+.mobile-menu {
+  display: none;
+  position: relative;
+}
+
+.mobile-menu summary {
+  cursor: pointer;
+  list-style: none;
+}
+
+.mobile-menu summary::-webkit-details-marker {
+  display: none;
+}
+
+.mobile-menu nav {
+  position: absolute;
+  top: calc(100% + 0.55rem);
+  right: 0;
+  display: grid;
+  min-width: 13rem;
+  gap: 0.16rem;
+  padding: 0.45rem;
+  border: 1px solid color-mix(in srgb, var(--thread) 84%, transparent);
+  border-radius: var(--radius);
+  background: color-mix(in srgb, var(--silk) 96%, transparent);
+  color: var(--ink);
+  box-shadow: var(--shadow);
+  backdrop-filter: blur(18px) saturate(112%);
+}
+
+.mobile-menu nav a {
+  padding: 0.66rem 0.72rem;
+  border-radius: calc(var(--radius) - 1px);
+}
+
+.mobile-menu nav a:hover {
+  background: color-mix(in srgb, var(--cream) 72%, transparent);
+}
+
+.hero {
+  position: relative;
+  display: grid;
+  min-height: 92svh;
+  overflow: hidden;
+  place-items: end start;
+  color: var(--cream);
+  isolation: isolate;
+}
+
+.hero__image,
+.hero__veil {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.hero__image {
+  z-index: -2;
+  object-fit: cover;
+  object-position: center;
+  animation: hero-drift 12s ease-out both;
+}
+
+.hero__veil {
+  z-index: -1;
+  background:
+    linear-gradient(90deg, color-mix(in srgb, var(--ink) 78%, transparent), transparent 72%),
+    linear-gradient(0deg, color-mix(in srgb, var(--ink) 54%, transparent), transparent 42%);
+}
+
+.hero__content {
+  width: min(39rem, calc(100% - 2rem));
+  padding: 9.5rem 1rem 5.4rem;
+  margin-left: max(1rem, calc((100vw - 1180px) / 2));
+}
+
+.kicker {
+  margin: 0 0 0.75rem;
+  color: var(--bark);
+}
+
+.hero .kicker {
+  color: color-mix(in srgb, var(--cream) 82%, transparent);
+}
+
+.atelier .kicker {
+  color: var(--bark);
+}
+
+h1,
+h2,
+h3,
+p {
+  margin-top: 0;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-display);
+  font-weight: 500;
+  line-height: 0.98;
+  letter-spacing: 0;
+}
+
+h1 {
+  max-width: 11.5ch;
+  margin-bottom: 0.95rem;
+  font-size: 6.35rem;
+  line-height: 1.02;
+}
+
+h2 {
+  max-width: 12ch;
+  margin-bottom: 1rem;
+  font-size: clamp(2.8rem, 5vw, 5.7rem);
+}
+
+h3 {
+  margin-bottom: 0.7rem;
+  font-size: clamp(1.75rem, 2.2vw, 2.45rem);
+}
+
+.hero__lede {
+  max-width: 34rem;
+  margin-bottom: 1.55rem;
+  color: color-mix(in srgb, var(--cream) 86%, transparent);
+  font-size: 1.05rem;
+  line-height: 1.64;
+}
+
+.text-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  width: fit-content;
+  border-bottom: 1px solid currentColor;
+  color: var(--ink);
+  font-weight: 500;
+}
+
+.text-link--light {
+  color: var(--cream);
+}
+
+.hero-pin {
+  position: absolute;
+  display: grid;
+  width: 0.9rem;
+  height: 0.9rem;
+  place-items: center;
+  border: 1px solid var(--cream);
+  border-radius: 50%;
+  background: var(--coral);
+  box-shadow: 0 0 0 6px color-mix(in srgb, var(--cream) 18%, transparent);
+}
+
+.hero-pin::before {
+  position: absolute;
+  inset: -0.42rem;
+  content: "";
+  border: 1px solid color-mix(in srgb, var(--cream) 45%, transparent);
+  border-radius: 50%;
+}
+
+.hero-pin span {
+  position: absolute;
+  left: 1.4rem;
+  width: max-content;
+  max-width: 14rem;
+  padding: 0.5rem 0.65rem;
+  border: 1px solid color-mix(in srgb, var(--cream) 26%, transparent);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--ink) 76%, transparent);
+  color: var(--cream);
+  font-size: 0.72rem;
+  font-weight: 500;
+  opacity: 0;
+  transform: translateY(4px);
+  transition:
+    opacity 220ms ease,
+    transform 220ms ease;
+}
+
+.hero-pin:hover span,
+.hero-pin:focus-visible span {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.hero-pin--left {
+  right: 28%;
+  bottom: 30%;
+}
+
+.hero-pin--right {
+  right: 11%;
+  bottom: 35%;
+  background: var(--indigo);
+}
+
+.quiet-bar {
+  position: relative;
+  overflow: hidden;
+  padding: 0.9rem max(1rem, calc((100vw - 1180px) / 2));
+  border-bottom: 1px solid var(--thread);
+  background: var(--cotton);
+  isolation: isolate;
+}
+
+.quiet-bar p {
+  margin: 0;
+  color: var(--bark);
+  font-size: 0.9rem;
+  text-align: center;
+}
+
+.quiet-bar::before,
+.philosophy::before,
+.atelier::before {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  content: "";
+  pointer-events: none;
+  background-image: url("/images/deori-floral-buti-pattern.svg");
+  background-size: 160px 160px;
+  opacity: 0.2;
+}
+
+.quiet-bar > *,
+.philosophy > *,
+.atelier > * {
+  position: relative;
+  z-index: 1;
+}
+
+.chapter {
+  width: min(1180px, calc(100% - 2rem));
+  margin-inline: auto;
+  padding: clamp(5rem, 9vw, 8rem) 0;
+}
+
+.philosophy {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(21rem, 0.76fr);
+  gap: clamp(1.5rem, 5vw, 5rem);
+  align-items: stretch;
+  width: 100%;
+  padding-inline: max(1rem, calc((100vw - 1180px) / 2));
+  background:
+    linear-gradient(90deg, color-mix(in srgb, var(--thread) 32%, transparent) 0 1px, transparent 1px 100%),
+    color-mix(in srgb, var(--cotton) 72%, var(--silk));
+  background-size: 96px 96px;
+  isolation: isolate;
+  overflow: hidden;
+}
+
+.philosophy::before {
+  opacity: 0.16;
+}
+
+.philosophy__statement li {
+  margin: 0;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0;
+  text-transform: uppercase;
+}
+
+.philosophy__statement {
+  display: grid;
+  align-content: center;
+  padding-block: clamp(1rem, 4vw, 3rem);
+}
+
+.philosophy__statement h2 {
+  max-width: 8.4ch;
+}
+
+.philosophy__statement p:not(.kicker) {
+  max-width: 38rem;
+  color: var(--bark);
+  font-size: clamp(1.05rem, 1.65vw, 1.24rem);
+}
+
+.philosophy__statement ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  padding: 0;
+  margin: 1.6rem 0 0;
+  list-style: none;
+}
+
+.philosophy__statement li {
+  padding: 0.45rem 0.7rem;
+  border: 1px solid var(--thread);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--silk) 72%, transparent);
+  color: var(--ink);
+}
+
+.philosophy__visual {
+  position: relative;
+  display: grid;
+  align-items: end;
+  min-height: 36rem;
+  padding: clamp(1rem, 3vw, 2rem) 0 0;
+}
+
+.philosophy__portrait {
+  align-self: stretch;
+  width: 82%;
+  height: 100%;
+  min-height: 31rem;
+  border: 1px solid var(--thread);
+  object-fit: cover;
+  object-position: center;
+  box-shadow: var(--shadow);
+}
+
+.philosophy__textile {
+  position: absolute;
+  right: 0;
+  bottom: 8.8rem;
+  width: min(48%, 14rem);
+  aspect-ratio: 3 / 4;
+  border: 1px solid var(--thread);
+  background: var(--silk);
+  padding: 0.45rem;
+  object-fit: cover;
+  box-shadow: 0 18px 54px color-mix(in srgb, var(--ink) 16%, transparent);
+}
+
+.philosophy__visual p {
+  width: min(84%, 24rem);
+  margin: 1.25rem 0 0 auto;
+  color: var(--bark);
+  font-family: var(--font-display);
+  font-size: clamp(1.25rem, 2vw, 1.85rem);
+  font-style: italic;
+  line-height: 1.12;
+  position: relative;
+  z-index: 2;
+}
+
+.lookbook-card__media,
+.motif-panel__image {
+  border: 1px solid var(--thread);
+  background: color-mix(in srgb, var(--cream) 68%, var(--cotton));
+}
+
+.split-heading {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(16rem, 26rem);
+  gap: 2rem;
+  align-items: end;
+  margin-bottom: clamp(2rem, 5vw, 4rem);
+}
+
+.split-heading > p {
+  margin-bottom: 0;
+  color: var(--bark);
+}
+
+.split-heading--center {
+  align-items: center;
+}
+
+.lookbook-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(1rem, 2vw, 1.5rem);
+}
+
+.lookbook-card {
+  display: grid;
+  gap: 1.2rem;
+}
+
+.lookbook-card__media {
+  position: relative;
+  display: grid;
+  aspect-ratio: 3 / 4;
+  overflow: hidden;
+  padding: 0.8rem;
+}
+
+.lookbook-card__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.lookbook-card__hover {
+  position: absolute;
+  inset: 0.8rem;
+  width: calc(100% - 1.6rem);
+  height: calc(100% - 1.6rem);
+  opacity: 0;
+  transition:
+    opacity 420ms ease,
+    transform 700ms cubic-bezier(0.19, 1, 0.22, 1);
+}
+
+.lookbook-card__media:hover .lookbook-card__hover,
+.lookbook-card__media:focus-visible .lookbook-card__hover {
+  opacity: 1;
+  transform: scale(1.035);
+}
+
+.lookbook-card__copy {
+  display: grid;
+  gap: 0.35rem;
+}
+
+.lookbook-card__copy > span {
+  color: var(--coral);
+}
+
+.lookbook-card__copy > p {
+  margin-bottom: 0;
+  color: var(--bark);
+}
+
+.lookbook-card__copy > p:first-of-type {
+  color: var(--indigo);
+}
+
+.motif-archive {
+  padding-top: 2rem;
+}
+
+.motif-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(1rem, 3vw, 2.5rem);
+}
+
+.motif-panel {
+  display: grid;
+  gap: 1rem;
+}
+
+.motif-panel__image {
+  position: relative;
+  aspect-ratio: 3 / 4;
+  overflow: hidden;
+  padding: 0.85rem;
+}
+
+.motif-panel__image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 700ms cubic-bezier(0.19, 1, 0.22, 1);
+}
+
+.motif-panel__image:hover img {
+  transform: scale(1.06);
+}
+
+.motif-hotspot {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  display: grid;
+  width: 1.55rem;
+  height: 1.55rem;
+  place-items: center;
+  border: 1px solid var(--cream);
+  border-radius: 50%;
+  background: var(--ink);
+  color: var(--cream);
+  cursor: pointer;
+  font: inherit;
+  transform: translate(-50%, -50%);
+}
+
+.motif-hotspot span {
+  font-size: 0.72rem;
+  font-weight: 600;
+}
+
+.motif-hotspot em {
+  position: absolute;
+  left: 1.9rem;
+  bottom: 50%;
+  display: grid;
+  width: min(15rem, 44vw);
+  gap: 0.16rem;
+  padding: 0.7rem 0.8rem;
+  border: 1px solid var(--thread);
+  background: color-mix(in srgb, var(--cream) 94%, transparent);
+  box-shadow: 0 12px 42px color-mix(in srgb, var(--ink) 14%, transparent);
+  color: var(--bark);
+  font-style: normal;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(50%) translateX(-5px);
+  transition:
+    opacity 180ms ease,
+    transform 180ms ease;
+}
+
+.motif-hotspot strong {
+  color: var(--ink);
+}
+
+.motif-hotspot:hover em,
+.motif-hotspot:focus-visible em {
+  opacity: 1;
+  transform: translateY(50%) translateX(0);
+}
+
+.motif-panel h3 {
+  margin-bottom: 0;
+}
+
+.atelier {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(17rem, 0.48fr);
+  gap: clamp(2rem, 5vw, 5rem);
+  align-items: end;
+  padding: clamp(5rem, 9vw, 8rem) max(1rem, calc((100vw - 1180px) / 2));
+  background:
+    linear-gradient(135deg, color-mix(in srgb, var(--thread) 42%, transparent), transparent 48%),
+    color-mix(in srgb, var(--cream) 82%, var(--silk));
+  color: var(--ink);
+  isolation: isolate;
+  overflow: hidden;
+}
+
+.atelier::before {
+  opacity: 0.2;
+}
+
+.atelier h2 {
+  max-width: 13ch;
+}
+
+.atelier__copy > p:not(.kicker) {
+  max-width: 44rem;
+  color: var(--bark);
+}
+
+.atelier__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1.6rem;
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.95rem;
+  gap: 0.55rem;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  padding: 0.78rem 1.05rem;
+  font-weight: 600;
+}
+
+.button--cream {
+  background: var(--ink);
+  color: var(--cream);
+}
+
+.button--outline-light {
+  border-color: color-mix(in srgb, var(--ink) 24%, transparent);
+  color: var(--ink);
+  background: color-mix(in srgb, var(--cream) 46%, transparent);
+}
+
+.atelier__details {
+  display: grid;
+  gap: 0.85rem;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.atelier__details li {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  color: var(--bark);
+}
+
+.fade-rise {
+  animation: fade-rise 800ms cubic-bezier(0.19, 1, 0.22, 1) both;
+}
+
+@supports (animation-timeline: view()) {
+  .fade-rise {
+    animation-timeline: view();
+    animation-range: entry 0% cover 32%;
+  }
+}
+
+@keyframes fade-rise {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes hero-drift {
+  from {
+    transform: scale(1);
+  }
+
+  to {
+    transform: scale(1.04);
+  }
+}
+
+@media (max-width: 980px) {
+  .site-header {
+    grid-template-columns: auto 1fr auto;
+    top: 0.65rem;
+    left: 0.7rem;
+    right: 0.7rem;
+  }
+
+  h1 {
+    font-size: 4.85rem;
+  }
+
+  .desktop-nav,
+  .header-actions {
+    display: none;
+  }
+
+  .mobile-menu {
+    display: block;
+    justify-self: end;
+  }
+
+  .philosophy,
+  .split-heading,
+  .atelier {
+    grid-template-columns: 1fr;
+  }
+
+  .philosophy__visual {
+    min-height: 0;
+  }
+
+  .philosophy__portrait {
+    width: 74%;
+    min-height: 28rem;
+  }
+
+  .lookbook-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .motif-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  body {
+    font-size: 15px;
+  }
+
+  .site-header {
+    top: 0.55rem;
+    left: 0.55rem;
+    right: 0.55rem;
+    padding: 0.46rem;
+  }
+
+  .brand-mark {
+    gap: 0.52rem;
+  }
+
+  .brand-mark__mark {
+    width: 2.12rem;
+    height: 2.12rem;
+  }
+
+  .brand-mark__logo {
+    width: 1.46rem;
+    height: 1.46rem;
+  }
+
+  .brand-mark__name {
+    display: grid;
+    max-width: 8.2rem;
+    font-size: 0.64rem;
+  }
+
+  .mobile-menu nav {
+    min-width: min(14rem, calc(100vw - 1.1rem));
+  }
+
+  .hero {
+    min-height: 86svh;
+  }
+
+  .hero__image {
+    object-position: 62% center;
+  }
+
+  .hero__content {
+    width: 100%;
+    padding: 8rem 1rem 4.3rem;
+    margin-left: 0;
+  }
+
+  h1 {
+    max-width: 10.5ch;
+    font-size: 3.35rem;
+  }
+
+  .hero__lede {
+    max-width: 31rem;
+    font-size: 0.96rem;
+  }
+
+  .hero-pin {
+    display: none;
+  }
+
+  .chapter,
+  .philosophy,
+  .atelier {
+    padding-top: 4.5rem;
+    padding-bottom: 4.5rem;
+  }
+
+  .philosophy__statement h2 {
+    max-width: 10ch;
+  }
+
+  .philosophy__portrait {
+    width: 100%;
+    min-height: 24rem;
+  }
+
+  .philosophy__textile {
+    right: 0.75rem;
+    bottom: 8.8rem;
+    width: 36%;
+  }
+
+  .philosophy__visual p {
+    width: 100%;
+    margin-top: 1.35rem;
+  }
+
+  .motif-hotspot em {
+    left: auto;
+    right: 1.9rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.001ms !important;
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}

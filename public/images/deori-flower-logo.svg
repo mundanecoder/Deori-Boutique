@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" role="img" aria-labelledby="title desc">
+  <title id="title">Deori Boutique flower logo</title>
+  <desc id="desc">A single circular floral motif inspired by Deori textile butis.</desc>
+  <rect width="64" height="64" rx="32" fill="#FBFAF7"/>
+  <circle cx="32" cy="32" r="29" fill="none" stroke="#20211F" stroke-width="1.4"/>
+  <circle cx="32" cy="18.8" r="6.8" fill="#D46A66"/>
+  <circle cx="43.4" cy="25.4" r="6.8" fill="#4A5A82"/>
+  <circle cx="43.4" cy="38.6" r="6.8" fill="#C99B3F"/>
+  <circle cx="32" cy="45.2" r="6.8" fill="#D46A66"/>
+  <circle cx="20.6" cy="38.6" r="6.8" fill="#4A5A82"/>
+  <circle cx="20.6" cy="25.4" r="6.8" fill="#C99B3F"/>
+  <circle cx="32" cy="32" r="5.4" fill="#20211F"/>
+  <circle cx="32" cy="32" r="2" fill="#FBFAF7"/>
+</svg>

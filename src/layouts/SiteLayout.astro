@@ -1,0 +1,87 @@
+---
+import "../styles/global.css";
+
+interface Props {
+  title: string;
+  description: string;
+  image?: string;
+  imageAlt?: string;
+  canonical?: string;
+}
+
+const {
+  title,
+  description,
+  image = "/images/deori-tea-garden-header.png",
+  imageAlt = "Deori Boutique handwoven Assam textiles",
+  canonical = "/"
+} = Astro.props;
+
+const siteUrl = Astro.site ?? new URL(Astro.url.origin);
+const canonicalUrl = new URL(canonical, siteUrl).toString();
+const imageUrl = new URL(image, siteUrl).toString();
+const structuredData = {
+  "@context": "https://schema.org",
+  "@type": "ClothingStore",
+  name: "DEORI BOUTIQUE",
+  url: canonicalUrl,
+  image: imageUrl,
+  logo: new URL("/images/deori-flower-logo.svg", siteUrl).toString(),
+  description,
+  address: {
+    "@type": "PostalAddress",
+    streetAddress: "Triveni Path, Bormotoria",
+    addressLocality: "Guwahati",
+    addressRegion: "Assam",
+    addressCountry: "IN"
+  },
+  areaServed: "India",
+  makesOffer: [
+    "Handwoven Mekhela Sador",
+    "Assam Deori textiles",
+    "Private daylight video consultation"
+  ]
+};
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="description" content={description} />
+    <meta
+      name="keywords"
+      content="Deori Boutique, Mekhela Sador, Assam handloom, Guwahati boutique, Deori textiles"
+    />
+    <meta name="robots" content="index, follow" />
+    <meta name="author" content="DEORI BOUTIQUE" />
+    <meta name="theme-color" content="#FBFAF7" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="canonical" href={canonicalUrl} />
+    <link rel="icon" type="image/svg+xml" href="/images/deori-flower-logo.svg" />
+    <meta property="og:site_name" content="DEORI BOUTIQUE" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="en_IN" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:image" content={imageUrl} />
+    <meta property="og:image:alt" content={imageAlt} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={imageUrl} />
+    <meta name="twitter:image:alt" content={imageAlt} />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <title>{title}</title>
+    <script type="application/ld+json" set:html={JSON.stringify(structuredData)} />
+  </head>
+  <body>
+    <slot />
+  </body>
+</html>
